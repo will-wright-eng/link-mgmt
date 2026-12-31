@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
@@ -10,13 +10,18 @@ repos:
         exclude: tsconfig\.json$
 
   - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: v0.47.0
+    rev: 76b3d32d3f4b965e1d6425253c59407420ae2c43  # frozen: v0.47.0
     hooks:
     - id: markdownlint
       args:
       - --fix
       verbose: true
       entry: bash -c 'markdownlint "$@" || true' --
+
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: d0bc12378d4f1619265f64726c5726f2c072a7ed  # frozen: v1.16.0
+    hooks:
+      - id: zizmor
 
   - repo: local
     hooks:
