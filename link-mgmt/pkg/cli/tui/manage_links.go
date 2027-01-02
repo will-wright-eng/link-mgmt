@@ -385,8 +385,8 @@ func (m *manageLinksModel) renderActionMenu() string {
 	b.WriteString("\n\n")
 
 	b.WriteString(boldStyle.Render("Selected Link:") + "\n")
-	b.WriteString(fmt.Sprintf("  %s\n", linkTitleStyle.Render(title)))
-	b.WriteString(fmt.Sprintf("  %s\n\n", linkURLStyle.Render(url)))
+	fmt.Fprintf(&b, "  %s\n", linkTitleStyle.Render(title))
+	fmt.Fprintf(&b, "  %s\n\n", linkURLStyle.Render(url))
 
 	b.WriteString(boldStyle.Render("Choose an action:") + "\n\n")
 	b.WriteString("  " + selectedMarkerStyle.Render("1)") + " View details\n")
@@ -443,9 +443,9 @@ func (m *manageLinksModel) renderDeleteConfirm() string {
 	b.WriteString(warningStyle.Render("⚠️  Confirm Deletion") + "\n\n")
 
 	b.WriteString(boldStyle.Render("Are you sure you want to delete:") + "\n")
-	b.WriteString(fmt.Sprintf("  %s\n", linkTitleStyle.Render(title)))
+	fmt.Fprintf(&b, "  %s\n", linkTitleStyle.Render(title))
 	b.WriteString(fieldLabelStyle.Render("URL:"))
-	b.WriteString(fmt.Sprintf(" %s\n\n", url))
+	fmt.Fprintf(&b, " %s\n\n", url)
 
 	b.WriteString(boldStyle.Render("Confirm (y/N):"))
 	b.WriteString(" ")

@@ -24,8 +24,8 @@ func FormatTableOutput(links []models.Link) string {
 
 	// Table
 	w := tabwriter.NewWriter(&b, 0, 0, 3, ' ', 0)
-	fmt.Fprintln(w, "ID\tURL\tTitle\tCreated")
-	fmt.Fprintln(w, strings.Repeat("─", 8)+"\t"+strings.Repeat("─", 50)+"\t"+strings.Repeat("─", 40)+"\t"+strings.Repeat("─", 16))
+	_, _ = fmt.Fprintln(w, "ID\tURL\tTitle\tCreated")
+	_, _ = fmt.Fprintln(w, strings.Repeat("─", 8)+"\t"+strings.Repeat("─", 50)+"\t"+strings.Repeat("─", 40)+"\t"+strings.Repeat("─", 16))
 
 	for _, link := range links {
 		title := GetTitle(link)
@@ -33,7 +33,7 @@ func FormatTableOutput(links []models.Link) string {
 		idShort := ShortenID(link.ID)
 		created := FormatDate(link.CreatedAt)
 
-		fmt.Fprintf(w, "%s\t%s\t%s\t%s\n",
+		_, _ = fmt.Fprintf(w, "%s\t%s\t%s\t%s\n",
 			idShort,
 			url,
 			title,
@@ -41,9 +41,9 @@ func FormatTableOutput(links []models.Link) string {
 		)
 	}
 
-	w.Flush()
+	_ = w.Flush()
 	b.WriteString("\n")
-	b.WriteString(fmt.Sprintf("Total: %d link(s)\n", len(links)))
+	fmt.Fprintf(&b, "Total: %d link(s)\n", len(links))
 
 	return b.String()
 }
@@ -59,10 +59,10 @@ func FormatSuccessMessage(link *models.Link) string {
 	b.WriteString("\n")
 	b.WriteString("✓ Link created successfully!\n")
 	b.WriteString("\n")
-	b.WriteString(fmt.Sprintf("  ID:      %s\n", idShort))
-	b.WriteString(fmt.Sprintf("  URL:     %s\n", link.URL))
-	b.WriteString(fmt.Sprintf("  Title:   %s\n", title))
-	b.WriteString(fmt.Sprintf("  Created: %s\n", created))
+	fmt.Fprintf(&b, "  ID:      %s\n", idShort)
+	fmt.Fprintf(&b, "  URL:     %s\n", link.URL)
+	fmt.Fprintf(&b, "  Title:   %s\n", title)
+	fmt.Fprintf(&b, "  Created: %s\n", created)
 	b.WriteString("\n")
 
 	return b.String()
@@ -85,7 +85,7 @@ func FormatEmptyState(message string) string {
 
 // WriteToStdout writes formatted output to stdout with proper handling
 func WriteToStdout(content string) {
-	fmt.Fprint(os.Stdout, content)
+	_, _ = fmt.Fprint(os.Stdout, content)
 }
 
 // WriteToStderr writes formatted output to stderr
