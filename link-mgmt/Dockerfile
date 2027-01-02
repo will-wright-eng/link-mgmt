@@ -1,5 +1,5 @@
 # Development Dockerfile with hot reloading using Air
-FROM golang:1.25-alpine
+FROM golang:1.27-alpine
 
 # Install Air for hot reloading and add to PATH
 RUN go install github.com/air-verse/air@latest
