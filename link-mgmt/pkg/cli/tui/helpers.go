@@ -82,8 +82,8 @@ func renderLinkList(links []models.Link, selected int, title string, subtitle st
 			titleStyle = linkTitleStyle
 		}
 
-		b.WriteString(fmt.Sprintf("%s %s\n", marker, titleStyle.Render(title)))
-		b.WriteString(fmt.Sprintf("  %s\n", linkURLStyle.Render(url)))
+		fmt.Fprintf(&b, "%s %s\n", marker, titleStyle.Render(title))
+		fmt.Fprintf(&b, "  %s\n", linkURLStyle.Render(url))
 	}
 
 	b.WriteString("\n")
@@ -122,21 +122,21 @@ func renderLinkDetails(link *models.Link, includeUserID bool) string {
 	}
 
 	b.WriteString(fieldLabelStyle.Render("ID:"))
-	b.WriteString(fmt.Sprintf(" %s\n", linkIDStyle.Render(link.ID.String()[:8]+"...")))
+	fmt.Fprintf(&b, " %s\n", linkIDStyle.Render(link.ID.String()[:8]+"..."))
 
 	if includeUserID {
 		b.WriteString(fieldLabelStyle.Render("User ID:"))
-		b.WriteString(fmt.Sprintf(" %s\n", linkIDStyle.Render(link.UserID.String())))
+		fmt.Fprintf(&b, " %s\n", linkIDStyle.Render(link.UserID.String()))
 	}
 
 	b.WriteString(fieldLabelStyle.Render("URL:"))
-	b.WriteString(fmt.Sprintf(" %s\n", link.URL))
+	fmt.Fprintf(&b, " %s\n", link.URL)
 
 	b.WriteString(fieldLabelStyle.Render("Title:"))
-	b.WriteString(fmt.Sprintf(" %s\n", title))
+	fmt.Fprintf(&b, " %s\n", title)
 
 	b.WriteString(fieldLabelStyle.Render("Created:"))
-	b.WriteString(fmt.Sprintf(" %s\n", link.CreatedAt.Format("2006-01-02 15:04")))
+	fmt.Fprintf(&b, " %s\n", link.CreatedAt.Format("2006-01-02 15:04"))
 
 	return b.String()
 }
@@ -182,8 +182,8 @@ func renderLinkDetailsFull(link *models.Link, maxWidth int) string {
 			if lastSpace := strings.LastIndex(preview, " "); lastSpace > 400 {
 				preview = preview[:lastSpace]
 			}
-			b.WriteString(fmt.Sprintf(" %s...\n", preview))
-			b.WriteString(fmt.Sprintf("  %s\n", mutedStyle.Render(fmt.Sprintf("(truncated, full length: %d characters)", len(text)))))
+			fmt.Fprintf(&b, " %s...\n", preview)
+			fmt.Fprintf(&b, "  %s\n", mutedStyle.Render(fmt.Sprintf("(truncated, full length: %d characters)", len(text))))
 		} else {
 			b.WriteString(wrapText(text, wrapWidth, " "))
 		}
@@ -193,7 +193,7 @@ func renderLinkDetailsFull(link *models.Link, maxWidth int) string {
 
 	// Updated At
 	b.WriteString(fieldLabelStyle.Render("Updated At:"))
-	b.WriteString(fmt.Sprintf(" %s\n", link.UpdatedAt.Format("2006-01-02 15:04:05")))
+	fmt.Fprintf(&b, " %s\n", link.UpdatedAt.Format("2006-01-02 15:04:05"))
 
 	return b.String()
 }
@@ -209,7 +209,7 @@ func wrapText(text string, width int, indent string) string {
 	line := ""
 	for _, word := range words {
 		if len(line)+len(word)+1 > width {
-			b.WriteString(fmt.Sprintf("%s%s\n", indent, line))
+			fmt.Fprintf(&b, "%s%s\n", indent, line)
 			line = word
 		} else {
 			if line != "" {
@@ -219,7 +219,7 @@ func wrapText(text string, width int, indent string) string {
 		}
 	}
 	if line != "" {
-		b.WriteString(fmt.Sprintf("%s%s\n", indent, line))
+		fmt.Fprintf(&b, "%s%s\n", indent, line)
 	}
 	return b.String()
 }

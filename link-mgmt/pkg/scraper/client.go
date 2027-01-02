@@ -70,7 +70,7 @@ func (s *ScraperService) CheckHealthWithProgress(ctx context.Context, onProgress
 			return newServiceUnavailableError(err)
 		}
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode != http.StatusOK {
 		return newServiceUnavailableError(fmt.Errorf("service unhealthy: status %d", resp.StatusCode))
@@ -147,7 +147,7 @@ func (s *ScraperService) ScrapeWithProgress(ctx context.Context, url string, tim
 		}
 		return nil, newNetworkError(err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {

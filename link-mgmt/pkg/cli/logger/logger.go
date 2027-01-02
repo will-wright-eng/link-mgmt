@@ -55,6 +55,6 @@ func LogError(err error, format string, v ...interface{}) {
 // CloseLog closes the log file
 func CloseLog() {
 	if logFile != nil {
-		logFile.Close()
+		_ = logFile.Close()
 	}
 }

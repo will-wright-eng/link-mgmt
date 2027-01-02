@@ -66,9 +66,9 @@ func renderHelpItems(items []HelpItem) string {
 	var b strings.Builder
 	for _, item := range items {
 		keyStyle := boldStyle.Foreground(colorPrimary)
-		b.WriteString(fmt.Sprintf("  %s  %s\n",
+		fmt.Fprintf(&b, "  %s  %s\n",
 			keyStyle.Render(item.Key),
-			item.Description))
+			item.Description)
 	}
 	return b.String()
 }
